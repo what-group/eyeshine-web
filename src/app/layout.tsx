@@ -1,0 +1,43 @@
+import type { Metadata, Viewport } from "next";
+import { Bagel_Fat_One, Figtree } from "next/font/google";
+import "./globals.css";
+
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
+
+const bagel = Bagel_Fat_One({
+  variable: "--font-bagel",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const description =
+  "Reached? Look around once before you unpack. Eyeshine helps you spot hidden cameras in any hotel, hostel, PG or changing room, with just your Android phone.";
+
+export const metadata: Metadata = {
+  title: "Eyeshine: is this room looking at you?",
+  description,
+  openGraph: {
+    title: "Is this room looking at you?",
+    description,
+    siteName: "Eyeshine",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${figtree.variable} ${bagel.variable} antialiased`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}
