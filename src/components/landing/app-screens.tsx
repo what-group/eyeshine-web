@@ -1,6 +1,7 @@
 import * as React from "react"
 import {
   ArrowLeftIcon,
+  AudioLinesIcon,
   CameraIcon,
   CylinderIcon,
   DoorOpenIcon,
@@ -62,14 +63,14 @@ function Ripples({ className }: { className?: string }) {
 
 export function ScanScreen() {
   return (
-    <Phone label="Eyeshine’s home screen: one big Scan button, with six more checks below" tone="bg-tone-signal">
+    <Phone label="Eyeshine’s home screen: one big Scan button, with seven more checks below" tone="bg-tone-signal">
       <div className="flex items-center justify-between px-5 pt-1">
         <span className="display text-2xl">Eyeshine</span>
         <RoundButton icon={SettingsIcon} />
       </div>
       <div className="px-5 pt-4">
         <Headline as="p" text="Scan this room" iris="fill-tone-alarm" className={title} />
-        <p className="mt-1 text-base">Stand in the middle, then tap Scan.</p>
+        <p className="mt-1 text-base">Stand in the middle and tap Scan.</p>
         <PhoneButton className="mt-6 h-20 text-2xl">
           <RadarIcon strokeWidth={2.75} className="size-6" />
           Scan
@@ -84,6 +85,10 @@ export function ScanScreen() {
               {label}
             </div>
           ))}
+          <div className="col-span-3 flex h-13 items-center gap-3 rounded-xl bg-tone-signal px-3 text-xs leading-none font-bold">
+            <AudioLinesIcon strokeWidth={2.75} className="size-7" />
+            Hidden tones
+          </div>
         </div>
         <TabBar current="Check" />
       </div>
@@ -92,7 +97,6 @@ export function ScanScreen() {
 }
 
 const heard = [
-  { label: "Wi-Fi", count: 4 },
   { label: "Bluetooth", count: 2 },
   { label: "Same Wi-Fi", count: 1 },
 ]
@@ -111,7 +115,7 @@ export function ListenScreen() {
       <div className="relative flex flex-1 flex-col rounded-t-[calc(32*var(--u))] bg-background px-5 pt-6 text-center">
         <p className="display text-6xl leading-none">21</p>
         <p className="text-lg font-bold">seconds left</p>
-        <div className="mt-6 grid grid-cols-3 gap-2">
+        <div className="mt-6 grid grid-cols-2 gap-2">
           {heard.map(({ label, count }) => (
             <div key={label} className="rounded-xl bg-muted py-4">
               <p className="display text-3xl leading-none">{count}</p>
@@ -250,7 +254,7 @@ export function FoundScreen() {
   return (
     <Phone label="What to do if you find a camera, with a large 112 call button" tone="bg-tone-alarm">
       <div className="px-5 pt-5">
-        <p className={cn("display", title)}>Don’t touch it</p>
+        <p className={cn("display", title)}>Found one? Do this.</p>
       </div>
       <div className="mt-5 flex flex-col gap-2 px-5">
         {actions.map(({ text, icon: Icon }) => (
