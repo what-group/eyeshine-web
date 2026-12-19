@@ -10,15 +10,20 @@ const findable = [
   "Cameras with night-vision lights",
   "Lenses you can see that shine back at a light",
   "Gadgets that hide a battery, magnet or power use",
+  "Bluetooth trackers such as AirTags, SmartTags and Tiles",
+  "Wireless microphones and smart speakers that send a signal",
+  "High-pitched beacons your phone’s microphone can hear",
 ]
 
 const missable = [
   "Wired cameras with no lights, if you can’t see the lens",
   "Cameras on a Wi-Fi you haven’t joined",
   "“No-glow” night vision, which phone cameras barely see",
+  "Bugs that use a SIM card, and recorders that only store sound",
+  "GPS trackers that report over the mobile network",
 ]
 
-const promises = ["No account", "No uploads", "No ads", "No “we miss you” emails"]
+const promises = ["No account", "No uploads", "No recordings", "No ads", "No “we miss you” emails"]
 
 const steps: { text: string; icon: LucideIcon }[] = [
   { text: "Don’t touch, move or unplug it. It’s evidence.", icon: HandIcon },
@@ -104,7 +109,7 @@ export function Privacy() {
         <div className="gutter">
           <Headline text="And no snooping" asleep className="max-w-[8ch] text-[clamp(3.1rem,15.6vw,5.4rem)] md:max-w-none md:text-[clamp(5rem,9.8vw,10.4rem)] [--crease:var(--iris-leaf)]" />
           <p data-rise className="mt-5 max-w-[42ch] text-lg leading-snug font-medium md:text-2xl">
-            That would be awkward. Your results and photos stay on your phone until you share them. The app goes online only to check GitHub for updates, or to fetch the optional AI model if you ask.
+            That would be awkward. Your results and photos stay on your phone until you share them, and the microphone check listens without recording. The app goes online only to check GitHub for updates, or to fetch the optional AI model if you ask.
           </p>
         </div>
         <div data-loop className="mt-12 flex w-max -rotate-2 bg-tone-dark py-5 text-background md:mt-20 md:py-8">

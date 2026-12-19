@@ -7,13 +7,13 @@ const checks = [
     title: "Who’s here?",
     art: ListenArt,
     tone: "bg-tone-signal",
-    body: "Scan for Wi-Fi and Bluetooth gadgets that look like cameras. Step outside, and the ones in your room get weaker.",
+    body: "Scan for gadgets that look like cameras, trackers or microphones. Step outside, and the ones in your room get weaker.",
   },
   {
     title: "Say cheese",
     art: ShineArt,
     tone: "bg-tone-light",
-    body: "Turn slowly with the torch on. If a lens is looking at you, it sparkles back and gets a ring.",
+    body: "Turn slowly with the torch on. If a lens is looking at you, it sparkles back and gets a ring. The AI on your phone points out good hiding spots too.",
   },
   {
     title: "Lights off",
@@ -38,6 +38,9 @@ export function Checks() {
           iris="fill-tone-alarm"
           className="max-w-[8ch] text-[clamp(3.6rem,19vw,6rem)] md:max-w-none md:text-[clamp(5rem,10.4vw,11rem)]"
         />
+        <p data-rise className="mt-5 max-w-[36ch] text-lg leading-snug font-medium md:text-xl">
+          And one to listen. Some gadgets hum too high for you to hear. Your phone can often catch them at it.
+        </p>
       </div>
       {checks.map(({ title, body, tone, art: Art }) => (
         <article

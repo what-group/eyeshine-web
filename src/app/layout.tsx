@@ -14,7 +14,7 @@ const bagel = Bagel_Fat_One({
 });
 
 const description =
-  "Reached? Look around once before you unpack. Eyeshine helps you spot hidden cameras in any hotel, hostel, PG or changing room, with just your Android phone.";
+  "Reached? Look around once before you unpack. Eyeshine helps you check any hotel, hostel, PG or changing room for hidden cameras, trackers and microphones, with just your Android phone.";
 
 export const metadata: Metadata = {
   title: "Eyeshine: is this room looking at you?",

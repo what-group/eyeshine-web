@@ -4,11 +4,11 @@ import { Headline } from "./headline"
 import { PanArrows } from "./pan-arrows"
 
 const screens = [
-  { screen: ScanScreen, caption: "Stand in the middle. Tap Scan.", tone: "bg-tone-alarm", tilt: -7 },
+  { screen: ScanScreen, caption: "Bags down. Tap Scan.", tone: "bg-tone-alarm", tilt: -7 },
   { screen: ListenScreen, caption: "25 seconds. Go find the AC remote.", tone: "bg-tone-light", tilt: 6 },
-  { screen: CameraScreen, caption: "If it shines back, it gets a ring.", tone: "bg-tone-calm", tilt: -5 },
+  { screen: CameraScreen, caption: "Shine a light. See who winks.", tone: "bg-tone-calm", tilt: -5 },
   { screen: UnplugScreen, caption: "“I’m just a clock.” Let’s check.", tone: "bg-tone-signal", tilt: 8 },
-  { screen: PlacesScreen, caption: "Look where nobody looks.", tone: "bg-iris-leaf", tilt: -6 },
+  { screen: PlacesScreen, caption: "Nobody suspects the plant. Look anyway.", tone: "bg-iris-leaf", tilt: -6 },
   { screen: FoundScreen, caption: "Found one? Help is one tap away.", tone: "bg-tone-light", tilt: 5 },
 ]
 
