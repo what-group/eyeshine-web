@@ -76,4 +76,4 @@ Use [Conventional Commits](https://www.conventionalcommits.org) on a single line
 
 ## Credits
 
-Made by [What Group](https://github.com/what-group). Type is [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) and [Figtree](https://fonts.google.com/specimen/Figtree), icons are from [Lucide](https://lucide.dev) and [Simple Icons](https://simpleicons.org), and the phone frame is adapted from [Magic UI](https://magicui.design/docs/components/android) (MIT).
+Made by [Boss Bandits](https://github.com/what-group). Type is [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) and [Figtree](https://fonts.google.com/specimen/Figtree), icons are from [Lucide](https://lucide.dev) and [Simple Icons](https://simpleicons.org), and the phone frame is adapted from [Magic UI](https://magicui.design/docs/components/android) (MIT).

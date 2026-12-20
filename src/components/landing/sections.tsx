@@ -176,7 +176,7 @@ export function SiteFooter() {
         <p>
           Made by{" "}
           <a href={links.team} className="text-background">
-            What Group
+            Boss Bandits
           </a>
         </p>
         <ul className="grid grid-cols-2 gap-x-7 sm:flex sm:flex-wrap">
