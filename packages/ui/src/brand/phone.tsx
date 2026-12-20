@@ -27,7 +27,7 @@ export function Phone({ label, tone, children }: { label: string; tone: string; 
 
 function StatusBar() {
   return (
-    <div className="flex h-11 shrink-0 items-center justify-between px-6 text-sm font-bold">
+    <div className="relative z-10 flex h-11 shrink-0 items-center justify-between px-6 text-sm font-bold">
       9:41
       <span className="flex items-center gap-1.5">
         <WifiIcon strokeWidth={3} className="size-4" />
