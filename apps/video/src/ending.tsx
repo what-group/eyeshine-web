@@ -39,7 +39,7 @@ export function Ending() {
           <span className="display text-6xl">Eyeshine</span>
         </Rise>
         <Rise at={LIGHTS + 0.9}>
-          <p className="mt-5 text-4xl font-medium">Free and open source, for Android 12 and newer</p>
+          <p className="mt-5 text-4xl font-medium">Open source, for Android 12 and newer</p>
         </Rise>
         <Rise at={LIGHTS + 1.1} className="mt-10 flex items-center gap-8">
           <span className={cn(buttonVariants({ size: "xl" }), "h-28 gap-5 px-12 text-4xl [&_svg]:size-11!")}>

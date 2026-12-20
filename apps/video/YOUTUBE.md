@@ -2,13 +2,13 @@
 
 ## Title
 
-The red light on the ceiling | Eyeshine, a free app to check your room for hidden cameras
+The red light on the ceiling | Eyeshine, an app to check your room for hidden cameras
 
 ## Description
 
 Her first night away from home, she switched off the lights and saw a small red light on the ceiling. She didn't sleep till morning. Years later, her little sister reaches a room of her own, and she sends this voice note.
 
-Eyeshine helps you check a hotel room, hostel or PG for hidden cameras, using only your phone. It's free and open source, with no account and no ads, and your results stay on your phone.
+Eyeshine helps you check a hotel room, hostel or PG for hidden cameras, using only your phone. It's open source, and your photos and results stay on your phone until you share them.
 
 Download for Android 12 and newer: https://github.com/what-group/Eyeshine/releases/latest
 
