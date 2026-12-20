@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/app/icon.svg" width="112" height="112" alt="Eyeshine logo: a half-lidded eye with a glint in its pupil">
+  <img src="apps/web/src/app/icon.svg" width="112" height="112" alt="Eyeshine logo: a half-lidded eye with a glint in its pupil">
 </p>
 
 <h1 align="center">Eyeshine website</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="src/app/opengraph-image.png" width="800" alt="The Eyeshine home page: pairs of toy eyes on an orange wall, around one camera lens">
+  <img src="apps/web/src/app/opengraph-image.png" width="800" alt="The Eyeshine home page: pairs of toy eyes on an orange wall, around one camera lens">
 </p>
 
 ## What's on the page
@@ -21,9 +21,17 @@
 - **A room with 14 hiding places.** Tap each thing to shut its eye.
 - **A download button that keeps itself up to date.** It links to the newest release of the app on GitHub.
 
+## What's in this repository
+
+| Folder | What it is |
+|---|---|
+| `apps/web` | The landing page, in Next.js |
+| `apps/video` | The demo video, in [Remotion](https://remotion.dev), made from the same components as the page |
+| `packages/ui` | What both share: the design tokens, eyes, headlines, phone screens, the room, the 3D wall and the shadcn components |
+
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io). There are no environment variables to set.
+You need [Node.js](https://nodejs.org) 22.18 or newer and [pnpm](https://pnpm.io). The website needs no environment variables.
 
 ```bash
 pnpm install
@@ -37,7 +45,36 @@ Then open [localhost:3000](http://localhost:3000).
 | `pnpm dev` | Starts the site for development |
 | `pnpm build` | Builds it for production and checks the types |
 | `pnpm start` | Runs the production build |
-| `pnpm lint` | Checks the code with ESLint |
+| `pnpm lint` | Checks all the code with ESLint |
+| `pnpm typecheck` | Checks the types in every package |
+| `pnpm studio` | Opens the video in Remotion Studio |
+| `pnpm voice` | Records the two voices with ElevenLabs |
+| `pnpm sound` | Makes the music and sound effects with ElevenLabs |
+| `pnpm render` | Renders the video to `apps/video/out/eyeshine-demo.mp4` |
+
+On Vercel, set the project's **Root Directory** to `apps/web`.
+
+## The demo video
+
+The film is one voice note. An older sister tells her little sister about her own first night away, when a red light on the ceiling kept her up till morning, and then how to check the room. It all happens in the room from `room-things.tsx`, and one camera moves through it.
+
+The renders, app recordings, voices, music and sounds aren’t in this repository, so make them before you open the video. To record it, put your [ElevenLabs](https://elevenlabs.io) key in `apps/video/.env`, which Git ignores:
+
+```
+ELEVENLABS_API_KEY=your-key
+```
+
+| Command | What it makes |
+|---|---|
+| `pnpm voice` | Both voices, each in one take with the long gaps shortened, and the time of every word in `src/voice.json` |
+| `pnpm sound` | The music and the sound effects that aren’t there yet |
+| `pnpm render` | The film at 1080p, 30 fps |
+| `pnpm render:4k` | The film at 4K, 60 fps |
+| `pnpm thumbnail` | The YouTube thumbnail. The title and description are in `apps/video/YOUTUBE.md` |
+
+- **Change what they say:** edit `src/script.ts`, then run `pnpm voice`. The pictures wait for words, so `src/story.ts` has to know any word you change. Delete `public/sound/score.mp3` and run `pnpm sound` too, because the music is written to the length of the voice.
+- **Change what you see:** edit `src/story.ts`, which holds every camera move, light, blink, phone and sound.
+- **Change the phone:** record the app with `adb shell screenrecord` into `apps/video/public/app`, and check that it shows no names, photos or notifications.
 
 ## Built with
 
@@ -47,19 +84,21 @@ Then open [localhost:3000](http://localhost:3000).
 
 | Path | What's in it |
 |---|---|
-| `src/app` | The page, its metadata, the icon, the share image and `globals.css` with every design token |
-| `src/components/landing` | The sections of the page, in the order `page.tsx` lists them |
-| `src/components/landing/experience.tsx` | Starts all the motion, and skips it for people who turned motion off |
-| `src/components/landing/app-screens.tsx` | The six phone screens, drawn live |
-| `src/components/landing/room-things.tsx` | The room and its 14 hiding places |
-| `src/components/ui` | shadcn components |
-| `src/lib/scene` | The 3D wall of eyes |
-| `src/lib/pan.ts` | The sideways scroll |
-| `src/lib/release.ts` | Finds the app's newest release, and checks again every hour |
+| `apps/web/src/app` | The page, its metadata, the icon and the share image |
+| `packages/ui/src/styles/globals.css` | Every design token |
+| `apps/web/src/components/landing` | The sections of the page, in the order `page.tsx` lists them |
+| `apps/web/src/components/landing/experience.tsx` | Starts all the motion, and skips it for people who turned motion off |
+| `packages/ui/src/brand/app-screens.tsx` | The six phone screens, drawn live |
+| `packages/ui/src/brand/room-things.tsx` | The room and its 14 hiding places |
+| `packages/ui/src/components` | shadcn components |
+| `packages/ui/src/scene` | The 3D wall of eyes |
+| `apps/web/src/lib/pan.ts` | The sideways scroll |
+| `apps/web/src/lib/release.ts` | Finds the app's newest release, and checks again every hour |
+| `apps/video/src/story.ts` | When everything in the film happens |
 
 ## Change something
 
-- **Colors:** edit the `--tone-*` tokens in `src/app/globals.css`. They are written in `oklab()`, and the 3D wall reads them too.
+- **Colors:** edit the `--tone-*` tokens in `packages/ui/src/styles/globals.css`. They are written in `oklab()`, and the 3D wall reads them too.
 - **A hiding place:** edit `things` in `room-things.tsx`.
 - **A headline:** `Headline` adds the eyes by itself, so write one with an "oo" in it.
 - **The look as a whole:** the app's design file covers the logo, type, color and writing style. Keep the two in step.
