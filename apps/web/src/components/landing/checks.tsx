@@ -13,7 +13,7 @@ const checks = [
     title: "Say cheese",
     art: ShineArt,
     tone: "bg-tone-light",
-    body: "Turn slowly with the torch on. If a lens is looking at you, it sparkles back and gets a ring. The AI on your phone points out good hiding spots too.",
+    body: "Turn slowly with the torch on. A lens facing you can sparkle back, and Eyeshine puts a ring on it. An AI on your phone also points out places cameras hide, such as chargers, clocks and mirrors.",
   },
   {
     title: "Lights off",
@@ -25,7 +25,7 @@ const checks = [
     title: "Power cut",
     art: UnplugArt,
     tone: "bg-tone-calm",
-    body: "Switch one thing off at the wall. If a signal vanishes with it, that charger was doing more than charging.",
+    body: "Switch one thing off at the wall, then on again. If a signal goes and comes back with it, that charger may be doing more than charging.",
   },
 ]
 

@@ -43,6 +43,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - All motion starts in `experience.tsx`, which skips it for reduced motion. Anything that keeps moving must also stop on `data-paused`.
 - The download link comes from GitHub's latest release through `apps/web/src/lib/release.ts`. Never hardcode a version.
 - Copy sounds like a friend who travels a lot. Jokes are on objects, never on people, and one per section. Nothing funny in the Found section. Never say a room is safe, and never use guilt, countdowns or teasing lines.
+- Never mention price, “free” or “no ads”, because the business model isn’t decided. Never say nothing is sent: the Privacy section lists what goes online, and it must match `docs/app.md` in the app’s repository.
 - The 14 places are `things` in `room-things.tsx`, drawn on a 400 by 500 grid. The same room appears on the page and in the app screen.
 - The phones show live screens from `app-screens.tsx`, not images. They follow `docs/design.md` in the app's repository, so change both together.
 - `apps/web/src/lib/pan.ts` carries the screens sideways with Lenis. Swipes, drags and arrows all move the page's own scroll, so never add a second scroller there.

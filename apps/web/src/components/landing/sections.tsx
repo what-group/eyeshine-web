@@ -23,7 +23,15 @@ const missable = [
   "GPS trackers that report over the mobile network",
 ]
 
-const promises = ["No account", "No uploads", "No recordings", "No ads", "No “we miss you” emails"]
+const habits = ["Results stay on your phone", "The AI runs there too", "The sound check doesn’t record", "You choose what to share"]
+
+const outgoing = [
+  { who: "Google", what: "Only if you turn on Gemini Nano, the AI built into some phones. Google then gets usage data, such as your phone model, app version and errors. It says it doesn’t get what the AI reads or writes." },
+  { who: "GitHub", what: "The app asks it for a new version once a day. You can turn that off." },
+  { who: "Hugging Face", what: "Only if you download the extra AI model. After that, it works without the internet." },
+  { who: "Your phone’s own services", what: "Finding your location and reading aloud can use the internet, depending on your phone." },
+  { who: "The room’s Wi-Fi", what: "A scan asks the devices on it to say hello. Whoever runs the Wi-Fi could notice." },
+]
 
 const steps: { text: string; icon: LucideIcon }[] = [
   { text: "Don’t touch, move or unplug it. It’s evidence.", icon: HandIcon },
@@ -90,12 +98,12 @@ export function Limits() {
   )
 }
 
-function Promises({ hidden }: { hidden?: boolean }) {
+function Habits({ hidden }: { hidden?: boolean }) {
   return (
     <ul aria-hidden={hidden} className="flex shrink-0 items-center">
-      {promises.map((promise) => (
-        <li key={promise} className="display px-6 text-[2.6rem] whitespace-nowrap md:px-10 md:text-7xl">
-          {promise}
+      {habits.map((habit) => (
+        <li key={habit} className="display px-6 text-[2.6rem] whitespace-nowrap md:px-10 md:text-7xl">
+          {habit}
         </li>
       ))}
     </ul>
@@ -107,17 +115,25 @@ export function Privacy() {
     <section className="relative z-10 bg-tone-signal">
       <div className="overflow-hidden rounded-t-[2.5rem] bg-iris-leaf pt-24 pb-28 md:pt-40 md:pb-44">
         <div className="gutter">
-          <Headline text="And no snooping" asleep className="max-w-[8ch] text-[clamp(3.1rem,15.6vw,5.4rem)] md:max-w-none md:text-[clamp(5rem,9.8vw,10.4rem)] [--crease:var(--iris-leaf)]" />
+          <Headline text="Who else gets a look?" iris="fill-tone-light" className="max-w-[9ch] text-[clamp(3.1rem,15.6vw,5.4rem)] md:max-w-none md:text-[clamp(4.6rem,8.2vw,9rem)]" />
           <p data-rise className="mt-5 max-w-[42ch] text-lg leading-snug font-medium md:text-2xl">
-            That would be awkward. Your results and photos stay on your phone until you share them, and the microphone check listens without recording. The app goes online only to check GitHub for updates, or to fetch the optional AI model if you ask.
+            Your photos and results stay on your phone until you share them. But a few other things do go out, and you should know before you install it.
           </p>
+          <dl className="mt-10 grid gap-3 max-md:-mx-2 md:mt-16 md:grid-cols-6 md:gap-5">
+            {outgoing.map(({ who, what }) => (
+              <div key={who} data-rise className="rounded-[2rem] bg-background p-6 md:col-span-2 md:p-8 md:first:col-span-4">
+                <dt className="display text-3xl md:text-4xl">{who}</dt>
+                <dd className="mt-2 text-lg leading-snug font-medium">{what}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div data-loop className="mt-12 flex w-max -rotate-2 bg-tone-dark py-5 text-background md:mt-20 md:py-8">
           <div className="ticker flex">
-            <Promises />
-            <Promises hidden />
-            <Promises hidden />
-            <Promises hidden />
+            <Habits />
+            <Habits hidden />
+            <Habits hidden />
+            <Habits hidden />
           </div>
         </div>
       </div>

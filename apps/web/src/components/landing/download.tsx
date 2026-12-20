@@ -12,7 +12,7 @@ export async function Download() {
         <div className="gutter w-full">
           <Headline text="Look back." iris="fill-tone-alarm" className="text-[clamp(4.4rem,23vw,7.4rem)] md:max-w-[5ch] md:text-[clamp(6rem,12vw,13rem)]" />
           <p className="mt-4 max-w-[40ch] text-lg leading-snug font-medium md:mt-6 md:text-xl">
-            Install it before the trip, not in the hotel lift. Free and open source, for Android 12 and newer. It comes from GitHub, so Android will ask you to allow it.
+            Install it before the trip, not in the hotel lift. Open source, for Android 12 and newer. It comes from GitHub, so Android will ask you to allow it.
           </p>
           <div className="mt-7 flex items-center gap-8 md:mt-9">
             <div data-has-download className="w-full md:w-auto">
