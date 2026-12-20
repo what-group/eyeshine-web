@@ -5,14 +5,13 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Lenis from "lenis"
 import { linkPan } from "@/lib/pan"
+import { beatAt, BLINK, gazeToward, glanceAt, sinceBlink } from "@eyeshine/ui/lib/gaze"
 import { director, setPaused } from "@eyeshine/ui/scene/director"
 import type { SceneName } from "@eyeshine/ui/scene/moods"
 
 gsap.registerPlugin(ScrollTrigger)
 
 type Cleanup = () => void
-
-const GAZE_REACH = 12
 
 function isPanning() {
   const box = document.querySelector("[data-pan]")?.getBoundingClientRect()
@@ -101,10 +100,6 @@ function animateSections(): Cleanup {
 
 type Gaze = { x: number; y: number; beat: number }
 
-function isBlinking(time: number, beat: number) {
-  return (time + beat * 1.9) % (3.8 + (beat % 2.7)) < 0.13
-}
-
 function animateGaze(): Cleanup {
   const awake = new Map<SVGElement, Gaze>()
   const pointer = { x: innerWidth / 2, y: innerHeight * 0.4, at: -Infinity }
@@ -125,19 +120,16 @@ function animateGaze(): Cleanup {
   const look = (time: number) => {
     if (director.paused || time - drawn < 1 / 31) return
     drawn = time
-    const beat = Math.floor(time / 1.9)
+    const glance = glanceAt(beatAt(time))
     const idle = performance.now() - pointer.at > 3000
-    const x = idle ? innerWidth * (0.5 + Math.sin(beat * 2.4) * 0.6) : pointer.x
-    const y = idle ? innerHeight * (0.5 + Math.cos(beat * 1.7) * 0.5) : pointer.y
+    const x = idle ? innerWidth * glance.x : pointer.x
+    const y = idle ? innerHeight * glance.y : pointer.y
     const boxes = [...awake].map(([eye, gaze]) => ({ eye, gaze, box: eye.getBoundingClientRect() }))
     boxes.forEach(({ eye, gaze, box }) => {
-      const dx = x - box.x - box.width / 2
-      const dy = y - box.y - box.height / 2
-      const distance = Math.hypot(dx, dy) || 1
-      const reach = (GAZE_REACH * Math.min(1, distance / (box.width * 1.4))) / distance
-      const stepX = (dx * reach - gaze.x) * 0.3
-      const stepY = (dy * reach - gaze.y) * 0.3
-      eye.toggleAttribute("data-blink", isBlinking(time, gaze.beat))
+      const wanted = gazeToward(x - box.x - box.width / 2, y - box.y - box.height / 2, box.width)
+      const stepX = (wanted.x - gaze.x) * 0.3
+      const stepY = (wanted.y - gaze.y) * 0.3
+      eye.toggleAttribute("data-blink", sinceBlink(time, gaze.beat) < BLINK)
       if (Math.abs(stepX) + Math.abs(stepY) < 0.06) return
       gaze.x += stepX
       gaze.y += stepY
