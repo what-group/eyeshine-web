@@ -32,7 +32,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t)
 
 export type Progress = { name: SceneName; amount: number }
 
-type Options = { canvas: HTMLCanvasElement; still: boolean }
+type Options = { canvas: HTMLCanvasElement; still: boolean; ratio?: number }
 
 export class Engine {
   private readonly renderer: WebGLRenderer
@@ -57,12 +57,13 @@ export class Engine {
   private scrolled = 0
   private time = 0
   private slow = 0
-  private ratio = Math.min(devicePixelRatio, 1.5)
+  private ratio: number
   private frames = 0
   interval = ACTIVE_INTERVAL
 
   constructor(private readonly options: Options) {
-    const { canvas } = options
+    const { canvas, ratio = Math.min(devicePixelRatio, 1.5) } = options
+    this.ratio = ratio
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" })
     this.renderer.toneMapping = NeutralToneMapping
     this.renderer.shadowMap.enabled = true
@@ -137,10 +138,15 @@ export class Engine {
   }
 
   frame(delta: number, progress: readonly Progress[]) {
+    this.watchSpeed(delta)
+    this.advance(delta, progress)
+    this.draw(this.frames++ % 2 === 0)
+  }
+
+  advance(delta: number, progress: readonly Progress[]) {
     const step = Math.min(delta, 0.05)
     this.clock += delta * 1000
     if (!director.paused || this.options.still) this.time += Math.min(delta, 0.2)
-    this.watchSpeed(delta)
     const scene = this.blend(progress)
     this.moveTarget(step)
     this.light(scene)
@@ -149,8 +155,19 @@ export class Engine {
     this.wall.uniforms.uShine.value = scene.shine
     this.wall.uniforms.uDilate.value = scene.shine
     this.wall.update(step, this.target, { ...scene, still: this.options.still || director.paused, time: this.time })
-    this.sun.shadow.needsUpdate = this.frames++ % 2 === 0
+  }
+
+  draw(shadows = true) {
+    this.sun.shadow.needsUpdate = shadows
     this.renderer.render(this.stage, this.camera)
+  }
+
+  rewind() {
+    this.clock = 0
+    this.time = 0
+    this.pointedAt = -Infinity
+    this.target.set(0, 0, 4)
+    this.wall.rewind()
   }
 
   private blend(progress: readonly Progress[]): Scene {

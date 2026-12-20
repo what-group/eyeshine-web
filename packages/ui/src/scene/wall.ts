@@ -142,6 +142,13 @@ export class Wall {
     this.eyes.forEach((eye) => (eye.wake = -1))
   }
 
+  rewind() {
+    this.eyes.forEach((eye) => {
+      eye.gaze.copy(FRONT)
+      Object.assign(eye, { open: 0, startle: 0, poked: -Infinity })
+    })
+  }
+
   update(delta: number, target: Vector3, mood: Mood) {
     this.clay.color.copy(this.color)
     this.lidClay.color.setScalar(1 - mood.shine * 0.82)
