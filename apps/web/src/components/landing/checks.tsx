@@ -13,13 +13,13 @@ const checks = [
     title: "Say cheese",
     art: ShineArt,
     tone: "bg-tone-light",
-    body: "Turn slowly with the torch on. A lens facing you can sparkle back, and Eyeshine puts a ring on it. An AI on your phone also points out places cameras hide, such as chargers, clocks and mirrors.",
+    body: "Turn slowly with the torch on. A lens facing you can sparkle back, and Eyeshine puts a ring on it. An AI on your phone also points out places cameras hide, such as chargers, clocks and mirrors. Tap PRO to set brightness, focus and zoom yourself.",
   },
   {
     title: "Lights off",
     art: DarkArt,
     tone: "bg-tone-dark text-background [--crease:var(--foreground)]",
-    body: "Some cameras see in the dark using a light you can’t. Your phone’s camera often can, so let it look.",
+    body: "Some cameras see in the dark using a light you can’t. Your phone’s camera often can, so let it look. If the room is still too bright, it says so and hands back to the torch.",
   },
   {
     title: "Power cut",
