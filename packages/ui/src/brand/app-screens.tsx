@@ -14,6 +14,7 @@ import {
   RadarIcon,
   SettingsIcon,
   SparkleIcon,
+  Volume2Icon,
   type LucideIcon,
 } from "lucide-react"
 import { cn } from "../lib/utils"
@@ -159,9 +160,14 @@ function Torchlight() {
 
 const asleep = things.map(({ id }) => id)
 
+const pictureButton = "absolute bottom-3 grid size-12 place-items-center rounded-full border-[1.5px] border-background/60 bg-tone-dark/70 text-background"
+
 export function CameraScreen() {
   return (
-    <Phone label="The camera check. A torch lights up a picture frame, and the lens hidden in it has a ring around it" tone="bg-tone-light">
+    <Phone
+      label="The camera check. A torch lights up a picture frame, and the lens hidden in it has a ring around it. PRO opens the camera controls, and a speaker button turns reading aloud on or off"
+      tone="bg-tone-light"
+    >
       <div className="px-5 pt-3">
         <Headline as="p" text="Look there" iris="fill-tone-alarm" className={title} />
         <p className="text-base">The hotel art just sparkled back.</p>
@@ -171,6 +177,10 @@ export function CameraScreen() {
           <RoomPicture looked={asleep} />
           <Torchlight />
         </div>
+        <span className={cn(pictureButton, "start-3 text-xs font-bold")}>PRO</span>
+        <span className={cn(pictureButton, "end-3")}>
+          <Volume2Icon strokeWidth={2.5} className="size-5.5" />
+        </span>
       </div>
       <div className="flex flex-col gap-2 px-5 pt-4 pb-5">
         <PhoneButton>Look closer</PhoneButton>
