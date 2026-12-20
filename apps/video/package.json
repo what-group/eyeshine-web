@@ -10,6 +10,8 @@
     "render": "remotion render Demo out/draft.mp4 && pnpm level",
     "level": "remotion ffmpeg -v error -y -i out/draft.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/${FILM:-eyeshine-demo}.mp4",
     "render:4k": "export REMOTION_FPS=60 FILM=eyeshine-4k60 && remotion render Demo out/draft.mp4 --scale=2 && pnpm level",
+    "render:intro": "remotion render Intro out/eyeshine-intro.mp4 --muted",
+    "render:outro": "remotion render Outro out/eyeshine-outro.mp4 --muted",
     "thumbnail": "remotion still Thumbnail out/thumbnail.png",
     "typecheck": "tsc"
   },

@@ -17,7 +17,7 @@ const lightsUp: ProgressAt = (frame) => [
   { name: "back", amount: fade(frame / FPS, LIGHTS, 0.5) },
 ]
 
-function Rise({ at, className, children }: { at: number; className?: string; children: React.ReactNode }) {
+export function Rise({ at, className, children }: { at: number; className?: string; children: React.ReactNode }) {
   const shown = pop(useCurrentFrame() / FPS, at)
   return (
     <div className={className} style={{ translate: `0 ${(1 - shown) * 70}px`, opacity: Math.min(1, shown * 1.6) }}>
