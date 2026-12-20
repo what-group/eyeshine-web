@@ -16,10 +16,15 @@ const bagel = Bagel_Fat_One({
 const description =
   "Reached? Look around once before you unpack. Eyeshine helps you check any hotel, hostel, PG or changing room for hidden cameras, trackers and microphones, with just your Android phone.";
 
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(productionHost ? `https://${productionHost}` : "http://localhost:3000"),
+  alternates: { canonical: "/" },
   title: "Eyeshine: is this room looking at you?",
   description,
   openGraph: {
+    url: "/",
     title: "Is this room looking at you?",
     description,
     siteName: "Eyeshine",
