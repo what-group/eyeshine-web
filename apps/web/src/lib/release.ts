@@ -20,7 +20,7 @@ function toRelease({ tag_name, assets }: Latest): Release {
 
 export async function getRelease(): Promise<Release> {
   "use cache"
-  cacheLife("hours")
+  cacheLife({ stale: 300, revalidate: 600, expire: 86400 })
   try {
     const response = await fetch(
       `https://api.github.com/repos/${REPO}/releases/latest`,

@@ -93,7 +93,7 @@ ELEVENLABS_API_KEY=your-key
 | `packages/ui/src/components` | shadcn components |
 | `packages/ui/src/scene` | The 3D wall of eyes |
 | `apps/web/src/lib/pan.ts` | The sideways scroll |
-| `apps/web/src/lib/release.ts` | Finds the app's newest release, and checks again every hour |
+| `apps/web/src/lib/release.ts` | Finds the app's newest release, and checks again every 10 minutes |
 | `apps/video/src/story.ts` | When everything in the film happens |
 
 ## Change something
