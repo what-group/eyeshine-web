@@ -28,7 +28,7 @@ const habits = ["Results stay on your phone", "The AI runs there too", "The soun
 const outgoing = [
   { who: "Google", what: "Only if you turn on Gemini Nano, the AI built into some phones. Google then gets usage data, such as your phone model, app version and errors. It says it doesn’t get what the AI reads or writes." },
   { who: "GitHub", what: "The app asks it for a new version once a day. You can turn that off." },
-  { who: "Hugging Face", what: "Only if you download the extra AI model. After that, it works without the internet." },
+  { who: "Hugging Face", what: "Only if you download the extra AI model, which is offered on phones with 6 GB of memory. After that, it works without the internet." },
   { who: "Your phone’s own services", what: "Finding your location and reading aloud can use the internet, depending on your phone." },
   { who: "The room’s Wi-Fi", what: "A scan asks the devices on it to say hello. Whoever runs the Wi-Fi could notice." },
 ]
