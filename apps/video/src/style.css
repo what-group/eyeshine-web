@@ -1,0 +1,48 @@
+@import "@eyeshine/ui/globals.css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource/bagel-fat-one";
+
+@source "./";
+
+:root {
+  --font-figtree: "Figtree Variable";
+  --font-bagel: "Bagel Fat One";
+}
+
+.eye .eye-lid {
+  transform: translateY(calc(-92px * (1 - max(var(--blink, 0), var(--shut, 0)))));
+  transition: none;
+}
+
+:root {
+  --day-paper: var(--background);
+  --day-alarm: var(--tone-alarm);
+  --day-signal: var(--tone-signal);
+  --day-light: var(--tone-light);
+  --day-calm: var(--tone-calm);
+  --day-leaf: var(--iris-leaf);
+}
+
+.room {
+  --dim: calc(var(--night) * 90%);
+  --background: color-mix(in oklab, var(--day-paper), var(--tone-dark) var(--dim));
+  --tone-alarm: color-mix(in oklab, var(--day-alarm), var(--tone-dark) var(--dim));
+  --tone-signal: color-mix(in oklab, var(--day-signal), var(--tone-dark) var(--dim));
+  --tone-light: color-mix(in oklab, var(--day-light), var(--tone-dark) var(--dim));
+  --tone-calm: color-mix(in oklab, var(--day-calm), var(--tone-dark) var(--dim));
+  --iris-leaf: color-mix(in oklab, var(--day-leaf), var(--tone-dark) var(--dim));
+}
+
+.room .eye {
+  --crease: color-mix(in oklab, var(--day-paper), var(--tone-dark) var(--dim));
+  --background: var(--day-paper);
+  --tone-alarm: var(--day-alarm);
+  --tone-signal: var(--day-signal);
+  --tone-light: var(--day-light);
+  --tone-calm: var(--day-calm);
+  --iris-leaf: var(--day-leaf);
+}
+
+.room .eye g > circle:first-child {
+  opacity: calc((1 - var(--shut)) * 1000);
+}

@@ -20,6 +20,9 @@ out/
 # production
 /build
 
+# video recordings and audio
+/apps/video/public/
+
 # misc
 .DS_Store
 *.pem

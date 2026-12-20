@@ -1,0 +1,35 @@
+{
+  "name": "video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "voice": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/voice.ts",
+    "sound": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/sound.ts",
+    "render": "remotion render Demo out/draft.mp4 && pnpm level",
+    "level": "remotion ffmpeg -v error -y -i out/draft.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/${FILM:-eyeshine-demo}.mp4",
+    "render:4k": "export REMOTION_FPS=60 FILM=eyeshine-4k60 && remotion render Demo out/draft.mp4 --scale=2 && pnpm level",
+    "thumbnail": "remotion still Thumbnail out/thumbnail.png",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.85.0",
+    "@eyeshine/ui": "workspace:*",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "@remotion/cli": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/tailwind-v4": "4.0.550",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}
